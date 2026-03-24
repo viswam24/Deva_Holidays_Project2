@@ -1,0 +1,407 @@
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deva Holidays</title>
+    <link rel="stylesheet" href="{% static 'css/style.css'%}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+      <div class="menu-toggle" id="menu-toggle">
+          ☰
+      </div>     
+      <div class="logo">
+        
+        <img src="{% static 'images/logo22.png'%}" alt="Deva Holidays Logo">
+  
+      </div>
+
+  
+    </header>
+
+<div class="overlay" id="overlay"></div>
+
+<nav class="side-menu" id="side-menu">
+
+  <!-- TOP HEADER INSIDE MENU -->
+  <div class="menu-header">
+    <div class="menu-logo">
+      <img src="{% static 'images/logo22.png'%}" alt="Deva Holidays Logo">
+    </div>
+    <div class="close-btn" id="close-btn">✕</div>
+  </div>
+
+  <ul>
+    <li><a href="{% url 'home'%}" class="active">Home</a></li>
+
+    <li class="dropdown">
+      <a href="#">Tours ▾</a>
+      <ul class="submenu">
+        <li><a href="{% url 'domestic'%}">Domestic Tours</a></li>
+        <li><a href="#">International Tours</a></li>
+      </ul>
+    </li>
+
+    <li><a href="#">Packages</a></li>
+    <li><a href="{% url 'about'%}">About Us</a></li>
+    <li><a href="#">Contact</a></li>
+    <li><a href="#">Login</a></li>
+  </ul>
+  <div class="side-menu-bottom">
+    <h3>Contact Us</h3>
+    <div class="social-icons">
+      <a href="https://www.instagram.com/deva__holidays/" target="_blank">
+          <i class="fab fa-instagram"></i>
+      </a>
+
+      <a href="https://wa.me/7418982412" target="_blank">
+          <i class="fab fa-whatsapp"></i>
+      </a>
+    </div><br>
+   <p class="side-copy">
+   © 2026 Deva Holidays. All Rights Reserved.
+   </p>
+  </div>
+
+</nav>
+
+
+<section class="hero">
+
+    <!-- Background Image -->
+    <div class="hero-bg"></div>
+
+    <!-- Content -->
+    <div class="hero-content">
+
+        <h1>Plan Your Perfect Trip</h1>
+
+        <!-- TABS -->
+        <div class="tabs">
+          <button type="button" class="tab active" data-type="domestic">Domestic</button>
+          <button type="button" class="tab" data-type="international">International</button>
+        </div>
+
+        <form class="search-box" id="searchForm">
+
+          <input type="hidden" id="tripType" value="domestic">
+
+          <div class="input-group position-relative">
+
+            <input type="text" id="destination" placeholder="Enter your destination" readonly>
+
+            <div id="drop" class="drop"></div>
+
+          </div>
+
+          <input type="text" id="travelDate"  placeholder="Travel Date" readonly>
+
+          <button type="submit">Search</button>
+
+        </form>
+
+    </div>
+
+</section>
+    <!-- SIGNATURE JOURNEYS SECTION -->
+<section class="signature-section">
+  <div class="section-header">
+    <h2>Featured Journeys</h2>
+    <p>Curated experiences loved by our travelers</p>
+  </div>
+
+  <div class="card-container">
+
+    <div class="tour-card">
+      <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e" alt="">
+      <div class="card-content">
+        <h3>Maldives Relax</h3>
+        <span>Starting from ₹25,999</span>
+      </div>
+    </div>
+
+    <div class="tour-card">
+      <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470" alt="">
+      <div class="card-content">
+        <h3>Bali Adventure</h3>
+        <span>Starting from ₹18,499</span>
+      </div>
+    </div>
+
+    <div class="tour-card">
+      <img src="https://images.unsplash.com/photo-1526772662000-3f88f10405ff" alt="">
+      <div class="card-content">
+        <h3>Manali Getaway</h3>
+        <span>Starting from ₹9,999</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- CUSTOMER REVIEWS SECTION -->
+<section class="review-section">
+  <div class="section-header">
+    <h2>Loved by Our Happy Travelers</h2>
+  </div>
+
+  <div class="review-container">
+
+    <div class="review-card">
+      <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="">
+      <h4>Priya-Chennai</h4>
+      <div class="stars">★★★★★</div>
+      <p>"Our Maldives honeymoon was Perfectly arranged. The resort,transfers and support were seamless. Highly recommend Deva Holidays!"</p>
+    </div>
+
+    <div class="review-card">
+      <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="">
+      <h4>sanjay-kerala</h4>
+      <div class="stars">★★★★★</div>
+      <p>Perfectly planned and stress-free trip.</p>
+    </div>
+
+    <div class="review-card">
+      <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="">
+      <h4>Ananya-Mumbai</h4>
+      <div class="stars">★★★★★</div>
+      <p>Best travel service we’ve experienced.</p>
+    </div>
+
+  </div>
+</section>
+<!-- EXPLORE BY CATEGORY -->
+<section class="category-section">
+  <div class="section-header">
+    <h2>Explore By Category</h2>
+    <p>Find the perfect journey for your next adventure</p>
+  </div>
+
+  <div class="category-container">
+
+    <div class="category-card">
+      <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470" alt="">
+      <div class="category-overlay">
+        <h3>Domestic Tours</h3>
+        <a href="{% url 'domestic'%}">Explore Now</a>
+      </div>
+    </div>
+
+    <div class="category-card">
+      <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e" alt="">
+      <div class="category-overlay">
+        <h3>International Tours</h3>
+        <a href="#">Explore Now</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- WHY CHOOSE US -->
+<section class="why-section">
+  <div class="section-header">
+    <h2>Why Choose Deva Holidays</h2>
+  </div>
+
+  <div class="why-container">
+
+    <div class="why-card">
+      <div class="why-icon">🌍</div>
+      <h4>Trusted Travel Experts</h4>
+      <p>Years of experience delivering memorable journeys.</p>
+    </div>
+
+    <div class="why-card">
+      <div class="why-icon">💰</div>
+      <h4>Best Price Guarantee</h4>
+      <p>Affordable packages without compromising quality.</p>
+    </div>
+
+    <div class="why-card">
+      <div class="why-icon">📞</div>
+      <h4>24/7 Support</h4>
+      <p>We are always available for your travel needs.</p>
+    </div>
+
+    <div class="why-card">
+      <div class="why-icon">✨</div>
+      <h4>Custom Packages</h4>
+      <p>Personalized trips designed just for you.</p>
+    </div>
+
+  </div>
+</section>
+<!-- FOOTER START -->
+<footer class="footer">
+
+  <div class="footer-container">
+
+    <!-- BRAND SECTION -->
+    <div class="footer-col">
+      <h3 class="footer-logo">Deva Holidays</h3>
+      <p>
+        Your trusted travel partner for unforgettable domestic and international journeys.
+      </p>
+
+      <div class="social-icons">
+        <a href="https://www.instagram.com/deva__holidays/" target="_blank">
+          <i class="fab fa-instagram"></i>
+        </a>
+
+        <a href="https://wa.me/7418982412" target="_blank">
+          <i class="fab fa-whatsapp"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- QUICK LINKS -->
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="{% url 'home'%}">Home</a></li>
+        <li><a href="{% url 'domestic'%}">Domestic Tours</a></li>
+        <li><a href="#">International Tours</a></li>
+        <li><a href="{% url 'about'%}">About Us</a></li>
+        <li><a href="#">Packages</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <p>📍 Tamil Nadu, India</p>
+      <p>📞 +91 7418982412</p>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2026 Deva Holiday's. All Rights Reserved.</p>
+  </div>
+
+</footer>
+<!-- FOOTER END -->
+<script>
+const menuToggle = document.getElementById("menu-toggle");
+const sideMenu = document.getElementById("side-menu");
+const overlay = document.getElementById("overlay");
+const closeBtn = document.getElementById("close-btn");
+
+menuToggle.onclick = () => {
+  sideMenu.classList.add("active");
+  overlay.style.display = "block";
+}
+
+closeBtn.onclick = () => {
+  sideMenu.classList.remove("active");
+  overlay.style.display = "none";
+}
+
+overlay.onclick = () => {
+  sideMenu.classList.remove("active");
+  overlay.style.display = "none";
+}
+
+const data = {
+    domestic: [
+        {value: "tamilnadu", label: "Tamil Nadu"},
+        {value: "kerala", label: "Kerala"},
+        {value: "karnataka", label: "Karnataka"},
+        {value: "maharashtra", label: "Maharashtra"},
+        {value: "delhi", label: "Delhi"}
+    ],
+    international: [
+        {value: "bali", label: "Bali"},
+        {value: "singapore", label: "Singapore"},
+        {value: "malaysia", label: "Malaysia"},
+        {value: "thailand", label: "Thailand"}
+    ]
+};
+
+const tabs = document.querySelectorAll(".tab");
+const destination = document.getElementById("destination");
+const tripType = document.getElementById("tripType");
+let currentList =[];
+function load(type){
+    currentList = data[type];
+}
+const travelDate = document.getElementById("travelDate");
+
+travelDate.addEventListener("click", function () {
+    this.removeAttribute("readonly");   
+    this.type = "date";                 
+    this.focus();                       
+});
+const drop = document.getElementById("drop");
+
+destination.addEventListener("click", function () {
+
+    drop.innerHTML = "";
+    drop.style.display = "block";
+
+    currentList.forEach(item => {
+        let option = document.createElement("div");
+        option.textContent = item.label;
+
+        option.addEventListener("click", function () {
+            destination.value = item.value;
+            drop.style.display = "none";
+        });
+
+        drop.appendChild(option);
+    });
+
+});
+document.addEventListener("click", function (e) {
+    if (!destination.contains(e.target) && !drop.contains(e.target)) {
+        drop.style.display = "none";
+    }
+});
+
+// default
+load("domestic");
+
+tabs.forEach(tab => {
+    tab.addEventListener("click", function(){
+        tabs.forEach(t => t.classList.remove("active"));
+        this.classList.add("active");
+
+        let type = this.dataset.type;
+        tripType.value = type;
+
+        load(type);
+    });
+});
+
+// redirect
+document.getElementById("searchForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    let type = tripType.value;
+    let dest = destination.value;
+    let date = document.getElementById("travelDate").value;
+
+    if(!dest){
+        alert("Select destination");
+        return;
+    }
+
+    if(type === "domestic"){
+        window.location.href = `/packages/domestic/${dest}/?date=${date}`;
+    } else {
+        window.location.href = `/packages/international/${dest}/?date=${date}`;
+    }
+});
+
+</script>
+
+</body>
+</html>

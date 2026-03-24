@@ -1,0 +1,339 @@
+{% load static%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Explore Kerala Tours</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="{% static 'css/style.css'%}">
+<link rel="stylesheet" href="{% static 'css/state.css'%}">
+
+</head>
+
+<body><header class="header">
+      <div class="menu-toggle" id="menu-toggle">
+          ☰
+      </div>     
+      <div class="logo">
+        <img src="{% static 'images/logo22.png'%}" alt="Deva Holidays Logo">
+      </div>
+
+  
+    </header>
+
+<div class="overlay" id="overlay"></div>
+
+<nav class="side-menu" id="side-menu">
+
+  <!-- TOP HEADER INSIDE MENU -->
+  <div class="menu-header">
+    <div class="menu-logo">
+      <img src="{% static 'images/logo22.png'%}" alt="Deva Holidays Logo">
+    </div>
+    <div class="close-btn" id="close-btn">✕</div>
+  </div>
+
+  <ul>
+    <li><a href="{% url 'home'%}">Home</a></li>
+
+    <li class="dropdown">
+      <a href="#" class="active">Tours ▾</a>
+      <ul class="submenu">
+        <li><a href="{% url 'domestic'%}" class="active">Domestic Tours</a></li>
+        <li><a href="#">International Tours</a></li>
+      </ul>
+    </li>
+
+    <li><a href="#">Packages</a></li>
+    <li><a href="{% url 'about'%}">About Us</a></li>
+    <li><a href="#">Contact</a></li>
+    <li><a href="#">Login</a></li>
+  </ul>
+  <div class="side-menu-bottom">
+    <h3>Contact Us</h3>
+    <div class="social-icons">
+      <a href="https://www.instagram.com/deva__holidays/" target="_blank">
+          <i class="fab fa-instagram"></i>
+      </a>
+
+      <a href="https://wa.me/7418982412" target="_blank">
+          <i class="fab fa-whatsapp"></i>
+      </a>
+    </div><br>
+   <p class="side-copy">
+   © 2026 Deva Holidays. All Rights Reserved.
+   </p>
+  </div>
+
+</nav>
+<header class="hero1">
+<h1>Discover Kerala</h1>
+<p>Backwaters • Hills • Beaches • Wildlife</p>
+</header>
+
+<section class="filter-buttons">
+<button onclick="filterPlaces('all', event)">All</button>
+<button onclick="filterPlaces('adventure', event)">Adventure</button>
+<button onclick="filterPlaces('honeymoon', event)">Honeymoon</button>
+<button onclick="filterPlaces('family', event)">Family</button>
+<button onclick="filterPlaces('friends', event)">Friends</button>
+<button onclick="filterPlaces('devotional', event)">Devotional</button>
+</section>
+<section class="places-container">
+
+<!-- MUNNAR -->
+<div class="destination-card adventure honeymoon family">
+<img src="{% static 'images/munnar.jpg'%}">
+
+<div class="overlay1">
+<h3>Munnar</h3>
+<p>Tea Garden Hills</p>
+
+<div class="tags">
+<span>Adventure</span>
+<span>Honeymoon</span>
+<span>Family</span>
+</div>
+
+<span class="price">Starting from ₹9,999</span>
+
+<a href="/packages/domestic/kerala/?destination=munnar" class="view-btn">View Package</a>
+</div>
+</div>
+
+<!-- ALLEPPEY -->
+<div class="destination-card honeymoon family">
+<img src="{% static 'images/all.jpg'%}">
+
+<div class="overlay1">
+<h3>Alappuzha </h3>
+<p>Backwater Paradise</p>
+
+<div class="tags">
+<span>Honeymoon</span>
+<span>Family</span>
+</div>
+
+<span class="price">Starting from ₹10,999</span>
+
+<a href="/packages/domestic/kerala/?destination=alappuzha" class="view-btn">View Package</a>
+</div>
+</div>
+
+<!-- WAYANAD -->
+<div class="destination-card adventure friends">
+<img src="{% static 'images/Wayanad.jpg'%}">
+
+<div class="overlay1">
+<h3>Wayanad</h3>
+<p>Forest & Waterfalls</p>
+
+<div class="tags">
+<span>Adventure</span>
+<span>Friends</span>
+</div>
+
+<span class="price">Starting from ₹9,499</span>
+
+<a href="/packages/domestic/kerala/?destination=wayanad" class="view-btn">View Package</a>
+</div>
+</div>
+
+<!-- THEKKADY -->
+<div class="destination-card adventure family">
+<img src="{% static 'images/thekkady.jpg'%}">
+
+<div class="overlay1">
+<h3>Thekkady</h3>
+<p>Wildlife Sanctuary</p>
+
+<div class="tags">
+<span>Adventure</span>
+<span>Family</span>
+</div>
+
+<span class="price">Starting from ₹9,999</span>
+
+<a href="/packages/domestic/kerala/?destination=thekkady" class="view-btn">View Package</a>
+</div>
+</div>
+
+<!-- VARKALA -->
+<div class="destination-card friends honeymoon">
+<img src="{% static 'images/varkala.jpg'%}">
+
+<div class="overlay1">
+<h3>Varkala</h3>
+<p>Cliff Beach Destination</p>
+
+<div class="tags">
+<span>Friends</span>
+<span>Honeymoon</span>
+</div>
+
+<span class="price">Starting from ₹8,999</span>
+
+<a href="/packages/domestic/kerala/?destination=varkala" class="view-btn">View Package</a>
+</div>
+</div>
+
+<!-- KOVALAM -->
+<div class="destination-card honeymoon family">
+<img src="{% static 'images/kovalam.jpg'%}">
+
+<div class="overlay1">
+<h3>Kovalam</h3>
+<p>Beach Escape</p>
+
+<div class="tags">
+<span>Honeymoon</span>
+<span>Family</span>
+</div>
+
+<span class="price">Starting from ₹9,499</span>
+
+<a href="/packages/domestic/kerala/?destination=kovalam" class="view-btn">View Package</a>
+</div>
+</div>
+
+<!-- GURUVAYUR -->
+<div class="destination-card devotional family">
+<img src="{% static 'images/guruvayur.jpg'%}">
+
+<div class="overlay1">
+<h3>Guruvayur</h3>
+<p>Famous Krishna Temple</p>
+
+<div class="tags">
+<span>Devotional</span>
+<span>Family</span>
+</div>
+
+<span class="price">Starting from ₹6,999</span>
+
+<a href="/packages/domestic/kerala/?destination=guruvayur" class="view-btn">View Package</a>
+</div>
+</div>
+
+<!-- ATHIRAPALLY -->
+<div class="destination-card adventure friends">
+<img src="{% static 'images/athirappilly.jpg'%}">
+
+<div class="overlay1">
+<h3>Athirapally</h3>
+<p>Niagara of India</p>
+
+<div class="tags">
+<span>Adventure</span>
+<span>Friends</span>
+</div>
+
+<span class="price">Starting from ₹8,499</span>
+
+<a href="/packages/domestic/kerala/?destination=athirapally" class="view-btn">View Package</a>
+</div>
+</div>
+
+</section>
+
+
+
+<footer class="footer">
+
+  <div class="footer-container">
+
+    <!-- BRAND SECTION -->
+    <div class="footer-col">
+      <h3 class="footer-logo">Deva Holidays</h3>
+      <p>
+        Your trusted travel partner for unforgettable domestic and international journeys.
+      </p>
+
+      <div class="social-icons">
+        <a href="https://www.instagram.com/deva__holidays/" target="_blank">
+          <i class="fab fa-instagram"></i>
+        </a>
+
+        <a href="https://wa.me/7418982412" target="_blank">
+          <i class="fab fa-whatsapp"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- QUICK LINKS -->
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="{% url 'home'%}">Home</a></li>
+        <li><a href="{% url 'domestic'%}">Domestic Tours</a></li>
+        <li><a href="#">International Tours</a></li>
+        <li><a href="{% url 'about'%}">About Us</a></li>
+        <li><a href="#">Packages</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+    <!-- CONTACT -->
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <p>📍 Tamil Nadu, India</p>
+      <p>📞 +91 7418982412</p>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2026 Deva Holiday's. All Rights Reserved.</p>
+  </div>
+
+</footer>
+
+<script>
+const menuToggle = document.getElementById("menu-toggle");
+const sideMenu = document.getElementById("side-menu");
+const overlay = document.getElementById("overlay");
+const closeBtn = document.getElementById("close-btn");
+
+menuToggle.onclick = () => {
+  sideMenu.classList.add("active");
+  overlay.style.display = "block";
+}
+
+closeBtn.onclick = () => {
+  sideMenu.classList.remove("active");
+  overlay.style.display = "none";
+}
+
+overlay.onclick = () => {
+  sideMenu.classList.remove("active");
+  overlay.style.display = "none";
+}    
+function filterPlaces(category, event){
+
+const cards = document.querySelectorAll(".destination-card");
+const buttons = document.querySelectorAll(".filter-buttons button");
+
+buttons.forEach(btn => btn.classList.remove("active"));
+event.target.classList.add("active");
+
+cards.forEach(card => {
+
+if(category === "all"){
+card.style.display = "block";
+}
+
+else if(card.classList.contains(category)){
+card.style.display = "block";
+}
+
+else{
+card.style.display = "none";
+}
+
+});
+
+}
+</script>
+
+</body>
+</html>

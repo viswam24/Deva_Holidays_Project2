@@ -1,0 +1,358 @@
+{% load static%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Explore Tamil Nadu Tours</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="{% static 'css/style.css'%}">
+<link rel="stylesheet" href="{% static 'css/state.css'%}">
+<link rel="stylesheet" href="{% static 'css/package.css'%}">
+
+</head>
+
+<body>
+  <header class="header">
+      <div class="menu-toggle" id="menu-toggle">
+          ☰
+      </div>     
+      <div class="logo">
+        
+        <img src="{% static 'images/logo22.png'%}" alt="Deva Holidays Logo">
+  
+      </div>
+
+  
+    </header>
+
+<div class="overlay" id="overlay"></div>
+
+<nav class="side-menu" id="side-menu">
+
+  <!-- TOP HEADER INSIDE MENU -->
+  <div class="menu-header">
+    <div class="menu-logo">
+      <img src="{% static 'images/logo22.png'%}" alt="Deva Holidays Logo">
+    </div>
+    <div class="close-btn" id="close-btn">✕</div>
+  </div>
+
+  <ul>
+    <li><a href="{% url 'home'%}">Home</a></li>
+
+    <li class="dropdown">
+      <a href="#"  class="active">Tours ▾</a>
+      <ul class="submenu">
+        <li><a href="{% url 'domestic'%}"  class="active">Domestic Tours</a></li>
+        <li><a href="#">International Tours</a></li>
+      </ul>
+    </li>
+
+    <li><a href="#">Packages</a></li>
+    <li><a href="{% url 'about'%}">About Us</a></li>
+    <li><a href="#">Contact</a></li>
+    <li><a href="#">Login</a></li>
+  </ul>
+  <div class="side-menu-bottom">
+    <h3>Contact Us</h3>
+    <div class="social-icons">
+      <a href="https://www.instagram.com/deva__holidays/" target="_blank">
+          <i class="fab fa-instagram"></i>
+      </a>
+
+      <a href="https://wa.me/7418982412" target="_blank">
+          <i class="fab fa-whatsapp"></i>
+      </a>
+    </div><br>
+   <p class="side-copy">
+   © 2026 Deva Holidays. All Rights Reserved.
+   </p>
+  </div>
+
+</nav>
+
+<header class="hero1">
+<h1>Explore Tamilnadu</h1>
+<p>Hill • Heritage • Coastal • Devotional</p>
+</header>
+
+<section class="filter-buttons">
+<button onclick="filterPlaces('all', event)">All</button>
+<button onclick="filterPlaces('adventure', event)">Adventure</button>
+<button onclick="filterPlaces('honeymoon', event)">Honeymoon</button>
+<button onclick="filterPlaces('family', event)">Family</button>
+<button onclick="filterPlaces('friends', event)">Friends</button>
+<button onclick="filterPlaces('devotional', event)">Devotional</button>
+</section>
+
+<section class="places-container">
+
+<!-- OOTY -->
+<div class="destination-card adventure honeymoon family">
+<img src="{% static 'images/ooty.jpg'%}" alt="">
+<div class="overlay1">
+<h3>Ooty</h3>
+<p>Hill Station Escape</p>
+
+<div class="tags">
+<span>Adventure</span>
+<span>Honeymoon</span>
+<span>Family</span>
+</div>
+
+<span class="price">Starting from ₹4,999</span>
+<a href="/packages/domestic/tamilnadu/?destination=ooty">
+    View Packages
+</a>
+</div>
+</div>
+
+<!-- KODAIKANAL -->
+<div class="destination-card honeymoon family friends">
+<img src="{% static 'images/kodai.jpg'%}">
+<div class="overlay1">
+<h3>Kodaikanal</h3>
+<p>Misty Romantic Hills</p>
+
+<div class="tags">
+<span>Honeymoon</span>
+<span>Family</span>
+<span>Friends</span>
+</div>
+
+<span class="price">Starting from ₹6,999</span>
+
+<a href="/packages/domestic/tamilnadu/?destination=kodai" class="view-btn">View Packages</a>
+</div>
+</div>
+
+<!-- MADURAI -->
+<div class="destination-card devotional family">
+<img src="{% static 'images/madurai.jpg'%}">
+<div class="overlay1">
+<h3>Madurai</h3>
+<p>Temple Heritage City</p>
+
+<div class="tags">
+<span>Devotional</span>
+<span>Family</span>
+</div>
+
+<span class="price">Starting from ₹3,999</span>
+
+<a href="/packages/domestic/tamilnadu/?destination=madurai" class="view-btn">View Package</a>
+</div>
+</div>
+
+<!-- RAMESWARAM -->
+<div class="destination-card devotional family">
+<img src="{% static 'images/rameswaram.jpg'%}">
+<div class="overlay1">
+<h3>Rameswaram</h3>
+<p>Sacred Coastal Town</p>
+
+<div class="tags">
+<span>Devotional</span>
+<span>Family</span>
+</div>
+
+<span class="price">Starting from ₹3,499</span>
+
+<a href="/packages/domestic/tamilnadu/?destination=rameswaram" class="view-btn">View Package</a>
+</div>
+</div>
+
+<!-- THANJAVUR -->
+<div class="destination-card devotional heritage">
+<img src="{% static 'images/thanjavur.jpg'%}">
+<div class="overlay1">
+<h3>Thanjavur</h3>
+<p>Chola Heritage City</p>
+
+<div class="tags">
+<span>Devotional</span>
+<span>Heritage</span>
+</div>
+
+<span class="price">Starting from ₹6,499</span>
+
+<a href="/packages/domestic/tamilnadu/?destination=thanjavur" class="view-btn">View Package</a>
+</div>
+</div>
+
+<!-- KANYAKUMARI -->
+<div class="destination-card coastal devotional">
+<img src="{% static 'images/kanyakumari.jpg'%}">
+<div class="overlay1">
+<h3>Kanyakumari</h3>
+<p>Sunrise & Spiritual Retreat</p>
+
+<div class="tags">
+<span>Coastal</span>
+<span>Devotional</span>
+</div>
+
+<span class="price">Starting from ₹6,999</span>
+
+<a href="/packages/domestic/tamilnadu/?destination=kanyakumari" class="view-btn">View Package</a>
+</div>
+</div>
+
+<!-- YERCAUD -->
+<div class="destination-card adventure honeymoon family friends">
+<img src="{% static 'images/yercaud.jpg'%}">
+<div class="overlay1">
+<h3>Yercaud</h3>
+<p>Budget Hill Station</p>
+
+<div class="tags">
+<span>Adventure</span>
+<span>Honeymoon</span>
+<span>Family</span>
+</div>
+
+<span class="price">Starting from ₹7,999</span>
+
+<a href="/packages/domestic/tamilnadu/?destination=yercaud" class="view-btn">View Package</a>
+</div>
+</div>
+
+<!-- VALPARAI -->
+<div class="destination-card adventure friends">
+<img src="{% static 'images/valaparai.jpg'%}">
+<div class="overlay1">
+<h3>Valparai</h3>
+<p>Tea Estate Hill Escape</p>
+
+<div class="tags">
+<span>Adventure</span>
+<span>Friends</span>
+</div>
+
+<span class="price">Starting from ₹9,499</span>
+
+<a href="/packages/domestic/tamilnadu/?destination=valparai" class="view-btn">View Package</a>
+</div>
+</div>
+
+<!-- KUMBAKONAM -->
+<div class="destination-card devotional heritage">
+<img src="{% static 'images/kumbakonam.jpg'%}">
+<div class="overlay1">
+<h3>Kumbakonam</h3>
+<p>Temple Town of Tamil Nadu</p>
+
+<div class="tags">
+<span>Devotional</span>
+<span>Heritage</span>
+</div>
+
+<span class="price">Starting from ₹7,499</span>
+
+<a href="/packages/domestic/tamilnadu/?destination=kumbakonam" class="view-btn">View Package</a>
+</div>
+</div>
+
+</section>
+
+<footer class="footer">
+
+  <div class="footer-container">
+
+    <!-- BRAND SECTION -->
+    <div class="footer-col">
+      <h3 class="footer-logo">Deva Holidays</h3>
+      <p>
+        Your trusted travel partner for unforgettable domestic and international journeys.
+      </p>
+
+      <div class="social-icons">
+        <a href="https://www.instagram.com/deva__holidays/" target="_blank">
+          <i class="fab fa-instagram"></i>
+        </a>
+
+        <a href="https://wa.me/7418982412" target="_blank">
+          <i class="fab fa-whatsapp"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- QUICK LINKS -->
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="{% url 'home'%}">Home</a></li>
+        <li><a href="{% url 'domestic'%}">Domestic Tours</a></li>
+        <li><a href="#">International Tours</a></li>
+        <li><a href="{% url 'about'%}">About Us</a></li>
+        <li><a href="#">Packages</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <p>📍 Tamil Nadu, India</p>
+      <p>📞 +91 7418982412</p>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2026 Deva Holiday's. All Rights Reserved.</p>
+  </div>
+
+</footer>
+
+<script>
+const menuToggle = document.getElementById("menu-toggle");
+const sideMenu = document.getElementById("side-menu");
+const overlay = document.getElementById("overlay");
+const closeBtn = document.getElementById("close-btn");
+
+menuToggle.onclick = () => {
+  sideMenu.classList.add("active");
+  overlay.style.display = "block";
+}
+
+closeBtn.onclick = () => {
+  sideMenu.classList.remove("active");
+  overlay.style.display = "none";
+}
+
+overlay.onclick = () => {
+  sideMenu.classList.remove("active");
+  overlay.style.display = "none";
+}    
+function filterPlaces(category, event){
+
+const cards = document.querySelectorAll(".destination-card");
+const buttons = document.querySelectorAll(".filter-buttons button");
+
+buttons.forEach(btn => btn.classList.remove("active"));
+event.target.classList.add("active");
+
+cards.forEach(card => {
+
+if(category === "all"){
+card.style.display = "block";
+}
+
+else if(card.classList.contains(category)){
+card.style.display = "block";
+}
+
+else{
+card.style.display = "none";
+}
+
+});
+
+}
+
+</script>
+
+</body>
+</html>

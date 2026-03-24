@@ -1,0 +1,246 @@
+{% load static %}
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Domestic Destinations | Deva Holidays</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/domestic.css'%}">
+</head>
+<body>
+    <header class="header">
+      <div class="menu-toggle" id="menu-toggle">
+          ☰
+      </div>     
+      <div class="logo">
+        <img src="{% static 'images/logo22.png'%}" alt="Deva Holidays Logo">
+      </div>
+
+  
+    </header>
+
+<div class="overlay" id="overlay"></div>
+
+<nav class="side-menu" id="side-menu">
+
+  <!-- TOP HEADER INSIDE MENU -->
+  <div class="menu-header">
+    <div class="menu-logo">
+      <img src="{% static 'images/logo22.png'%}" alt="Deva Holidays Logo">
+    </div>
+    <div class="close-btn" id="close-btn">✕</div>
+  </div>
+
+  <ul>
+    <li><a href="{% url 'home'%}">Home</a></li>
+
+    <li class="dropdown">
+      <a href="#" class="active">Tours ▾</a>
+      <ul class="submenu">
+        <li><a href="{% url 'domestic'%}" class="active">Domestic Tours</a></li>
+        <li><a href="#">International Tours</a></li>
+      </ul>
+    </li>
+
+    <li><a href="#">Packages</a></li>
+    <li><a href="{% url 'about'%}">About Us</a></li>
+    <li><a href="#">Contact</a></li>
+    <li><a href="#">Login</a></li>
+  </ul>
+  <div class="side-menu-bottom">
+    <h3>Contact Us</h3>
+    <div class="social-icons">
+      <a href="https://www.instagram.com/deva__holidays/" target="_blank">
+          <i class="fab fa-instagram"></i>
+      </a>
+
+      <a href="https://wa.me/7418982412" target="_blank">
+          <i class="fab fa-whatsapp"></i>
+      </a>
+    </div><br>
+   <p class="side-copy">
+   © 2026 Deva Holidays. All Rights Reserved.
+   </p>
+  </div>
+
+</nav>
+
+
+
+<!-- HERO SECTION -->
+<section class="hero">
+  <div class="hero-content">
+    <h1>Explore Incredible India</h1>
+    <p>Discover handpicked destinations across India curated by Deva Holidays.</p>
+  </div>
+</section>
+
+<!-- STATES GRID -->
+<section class="states">
+  <h2>Top Domestic Destinations</h2>
+
+  <div class="grid">
+
+    <div class="card">
+      <img src="{% static 'images/kerala1.jpg'%}" alt="Kerala">
+      <div class="card-content">
+        <h3>Kerala</h3>
+        <a href="{% url 'kerala'%}">Explore Tours</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="{% static 'images/tamilnadu1.jpg'%}" alt="Tamil Nadu">
+      <div class="card-content">
+        <h3>Tamil Nadu</h3>
+        <a href="{% url 'tamilnadu' %}">Explore Tours</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="{% static 'images/karnataka1.jpg'%}" alt="Karnataka">
+      <div class="card-content">
+        <h3>Karnataka</h3>
+        <a href="{% url 'karnataka'%}">Explore Tours</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="{% static 'images/maharashtra.jpg'%}" alt="maharashtra">
+      <div class="card-content">
+        <h3>Maharashtra</h3>
+        <a href="{% url 'mahara'%}">Explore Tours</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="{% static 'images/west1.jpg'%}" alt="West Bengal">
+      <div class="card-content">
+        <h3>West Bengal</h3>
+        <a href="states/west.html">Explore Tours</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="{% static 'images/uttarakhand.jpg'%}" alt="uttarakhand">
+      <div class="card-content">
+        <h3>Uttarakhand</h3>
+        <a href="states/uttarakhand.html">Explore Tours</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="{% static 'images/himachal.jpg'%}" alt="Himachal Pradesh">
+      <div class="card-content">
+        <h3>Himachal Pradesh</h3>
+        <a href="states/himachal.html">Explore Tours</a>
+      </div>
+    </div>
+    <div class="card">
+      <img src="{% static 'images/delhi.jpg'%}" alt="Delhi">
+      <div class="card-content">
+        <h3>Delhi</h3>
+        <a href="states/delhi.html">Explore Tours</a>
+      </div>
+    </div>
+    <div class="card">
+      <img src="{% static 'images/jk.jpg'%}" alt="JK">
+      <div class="card-content">
+        <h3>Jammu Kashmir</h3>
+        <a href="states/jk.html">Explore Tours</a>
+      </div>
+    </div>
+    </div>
+    
+
+  </div>
+</section>
+<!-- FOOTER -->
+<footer class="footer">
+
+  <div class="footer-container">
+
+    <!-- BRAND SECTION -->
+    <div class="footer-col">
+      <h3 class="footer-logo">Deva Holidays</h3>
+      <p>
+        Your trusted travel partner for unforgettable domestic and international journeys.
+      </p>
+
+      <div class="social-icons">
+        <a href="https://www.instagram.com/deva__holidays/" target="_blank">
+          <i class="fab fa-instagram"></i>
+        </a>
+
+        <a href="https://wa.me/7418982412" target="_blank">
+          <i class="fab fa-whatsapp"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- QUICK LINKS -->
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="{% url 'home'%}">Home</a></li>
+        <li><a href="{% url 'domestic'%}">Domestic Tours</a></li>
+        <li><a href="#">International Tours</a></li>
+        <li><a href="{% url 'about'%}">About Us</a></li>
+        <li><a href="#">Packages</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <p>📍 Tamil Nadu, India</p>
+      <p>📞 +91 7418982412</p>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2026 Deva Holiday's. All Rights Reserved.</p>
+  </div>
+
+</footer>
+<!-- FOOTER END -->
+<script>
+const menuToggle = document.getElementById("menu-toggle");
+const sideMenu = document.getElementById("side-menu");
+const overlay = document.getElementById("overlay");
+const closeBtn = document.getElementById("close-btn");
+
+menuToggle.onclick = () => {
+  sideMenu.classList.add("active");
+  overlay.style.display = "block";
+}
+
+closeBtn.onclick = () => {
+  sideMenu.classList.remove("active");
+  overlay.style.display = "none";
+}
+
+overlay.onclick = () => {
+  sideMenu.classList.remove("active");
+  overlay.style.display = "none";
+}
+const cards = document.querySelectorAll(".card");
+
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+        }
+    });
+}, { threshold: 0.2 });
+
+cards.forEach(card => {
+    observer.observe(card);
+});
+</script>
+</body>
+</html>

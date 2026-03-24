@@ -1,0 +1,365 @@
+{% load static%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Explore Tamil Nadu Tours</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="{% static 'css/style.css'%}">
+<link rel="stylesheet" href="{% static 'css/state.css'%}">
+<link rel="stylesheet" href="{% static 'css/package.css'%}">
+
+</head>
+
+<body>
+  <header class="header">
+      <div class="menu-toggle" id="menu-toggle">
+          ☰
+      </div>     
+      <div class="logo">
+        
+        <img src="{% static 'images/logo22.png'%}" alt="Deva Holidays Logo">
+  
+      </div>
+
+  
+    </header>
+
+<div class="overlay" id="overlay"></div>
+
+<nav class="side-menu" id="side-menu">
+
+  <!-- TOP HEADER INSIDE MENU -->
+  <div class="menu-header">
+    <div class="menu-logo">
+      <img src="{% static 'images/logo22.png'%}" alt="Deva Holidays Logo">
+    </div>
+    <div class="close-btn" id="close-btn">✕</div>
+  </div>
+
+  <ul>
+    <li><a href="{% url 'home'%}">Home</a></li>
+
+    <li class="dropdown">
+      <a href="#">Tours ▾</a>
+      <ul class="submenu">
+        <li><a href="{% url 'domestic'%}" class="active">Domestic Tours</a></li>
+        <li><a href="#">International Tours</a></li>
+      </ul>
+    </li>
+
+    <li><a href="#">Packages</a></li>
+    <li><a href="{% url 'about'%}">About Us</a></li>
+    <li><a href="#">Contact</a></li>
+    <li><a href="#">Login</a></li>
+  </ul>
+  <div class="side-menu-bottom">
+    <h3>Contact Us</h3>
+    <div class="social-icons">
+      <a href="https://www.instagram.com/deva__holidays/" target="_blank">
+          <i class="fab fa-instagram"></i>
+      </a>
+
+      <a href="https://wa.me/7418982412" target="_blank">
+          <i class="fab fa-whatsapp"></i>
+      </a>
+    </div><br>
+   <p class="side-copy">
+   © 2026 Deva Holidays. All Rights Reserved.
+   </p>
+  </div>
+
+</nav>
+
+<section class="packages">
+
+<div class="package-container">
+
+{% for package in packages %}
+<div class="package-card">
+
+<h3>{{ package.package_name }}</h3>
+<p>{{ package.days }} Days / {{ package.nights }} Nights</p>
+<ul>
+  {% for line in package.description.splitlines %}
+  <li>{{line}}</li>
+  {% endfor %}
+</ul>
+<p class="price">Starting From ₹{{ package.price }}</p>
+{% if package.package_name == "Custom Package" %}
+
+<a href="{% url 'custom_package' package.destination %}" class="book-btn">
+  Book Now
+</a>
+
+{% else %}
+
+<button class="book-btn"
+data-destination="{{ package.destination }}"
+data-package="{{ package.package_name }}"
+data-duration="{{ package.days }} Days / {{package.nights}} Nights"
+onclick="openBooking(this)">
+Book Now
+</button>
+
+{% endif %}
+
+</div>
+{% endfor %}
+
+</div>
+</section>
+
+
+<!-- Booking Popup (only once on page) -->
+<div id="bookingPopup" class="popup">
+{% csrf_token %}
+  <div class="popup-form">
+
+    <h2>Package Booking</h2>
+
+    <form id="bookingForm">
+      <input type="hidden" name="type" value="Default">
+      <label>Destination</label>
+      <input type="text" name="destination" id="destination" readonly>
+
+      <label>Package</label>
+      <input type="text" id="packageName" name="package" readonly>
+
+      <label>Duration</label>
+      <input type="text" id="duration" readonly>
+
+      <label>Name</label>
+      <input type="text" name="name" placeholder="Enter Your Name" required>
+
+      <label>Email</label>
+      <input type="email" id="email" name="email"  placeholder="Enter emailid" required>
+
+      <label>WhatsApp Number</label>
+      <input type="tel" name="phone" placeholder="Enter Your Number" required>
+
+      <label>Travel Date</label>
+      <div class="date-row">
+        <input type="date" name="start_date" placeholder="Start Date" required>
+        <input type="date" name="end_date" placeholder="End Date" required>
+      </div>
+
+      <label>Pickup Point</label>
+      <input type="text" name="pickup">
+
+      <label>Drop Point</label>
+      <input type="text" name="drop">
+
+      <label>Mode of Transport</label>
+      <select name="transport">
+        <option>Car</option>
+        <option>Tempo Traveller</option>
+        <option>Bus</option>
+        <option>Train(local cabs self)</option>
+      </select>
+
+      <label>Hotel Category</label>
+      <select name="hotel">
+        <option>3 Star</option>
+        <option>4 Star</option>
+        <option>5 Star</option>
+      </select>
+
+      <label>Food</label>
+      <select name="food">
+        <option>Included</option>
+        <option>Excluded</option>
+      </select>
+
+      <label>Number of Persons</label>
+      <input type="number" name="travelers" value="2">
+
+      
+
+      <div class="agree-box">
+        <label>
+          <input type="checkbox" id="agreeTerms">
+          I agree to the booking terms and conditions of Deva Holidays.
+        </label>
+      </div>
+
+      <button type="button" onclick="confirmBooking()" class="confirm-btn">
+        Confirm Booking
+      </button>
+      <br><br>
+      <button type="button" onclick="closeBooking()" class="close-btn1">
+        Cancel
+      </button>
+
+    </form>
+  </div>
+</div>  
+  <div id="successPopup" class="success-popup">
+
+    <div class="success-box">
+
+       <h3>Booking Confirmed ✅</h3>
+
+       <p>
+         Thanks for booking with <b>Deva Holidays</b>.<br>
+         Our team will contact you shortly.
+       </p>
+       <a href="https://wa.me/917418982412" class="whatsapp-btn">
+         Contact on WhatsApp
+       </a>
+
+       <button onclick="closeSuccess()" class="success-btn">
+        OK
+       </button>
+
+  
+
+  </div>
+
+</div>
+
+
+</section>
+<br> <br>
+<footer class="footer">
+
+  <div class="footer-container">
+
+    <!-- BRAND SECTION -->
+    <div class="footer-col">
+      <h3 class="footer-logo">Deva Holidays</h3>
+      <p>
+        Your trusted travel partner for unforgettable domestic and international journeys.
+      </p>
+
+      <div class="social-icons">
+        <a href="https://www.instagram.com/deva__holidays/" target="_blank">
+          <i class="fab fa-instagram"></i>
+        </a>
+
+        <a href="https://wa.me/7418982412" target="_blank">
+          <i class="fab fa-whatsapp"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- QUICK LINKS -->
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="{% url 'home'%}">Home</a></li>
+        <li><a href="{% url 'domestic'%}">Domestic Tours</a></li>
+        <li><a href="#">International Tours</a></li>
+        <li><a href="{% url 'about'%}">About Us</a></li>
+        <li><a href="#">Packages</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <p>📍 Tamil Nadu, India</p>
+      <p>📞 +91 7418982412</p>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2026 Deva Holiday's. All Rights Reserved.</p>
+  </div>
+
+</footer>
+
+<script>
+const menuToggle = document.getElementById("menu-toggle");
+const sideMenu = document.getElementById("side-menu");
+const overlay = document.getElementById("overlay");
+const closeBtn = document.getElementById("close-btn");
+
+menuToggle.onclick = () => {
+  sideMenu.classList.add("active");
+  overlay.style.display = "block";
+}
+
+closeBtn.onclick = () => {
+  sideMenu.classList.remove("active");
+  overlay.style.display = "none";
+}
+
+overlay.onclick = () => {
+  sideMenu.classList.remove("active");
+  overlay.style.display = "none";
+}  
+function openBooking(button){
+
+let destination = button.getAttribute("data-destination");
+let packageName = button.getAttribute("data-package");
+let duration = button.getAttribute("data-duration");
+
+document.getElementById("destination").value = destination;
+document.getElementById("packageName").value = packageName;
+document.getElementById("duration").value = duration;
+
+document.getElementById("bookingPopup").style.display="flex";
+document.body.style.overflow="hidden";
+
+}
+
+function closeBooking(){
+
+document.getElementById("bookingPopup").style.display="none";
+document.body.style.overflow="auto";
+
+}
+function confirmBooking() {
+
+    let agree = document.getElementById("agreeTerms");
+
+    if (!agree.checked) {
+        alert("Please agree to the terms");
+        return;
+    }
+
+    let email = document.getElementById("email").value;
+    let packageName = document.getElementById("packageName").value;
+
+    let form = document.getElementById("bookingForm");
+    let formData = new FormData(form);
+    formData.append("email", email);
+    formData.append("package", packageName);
+    formData.append("type", "Default"); 
+
+    fetch("/book-package/", {
+        method: "POST",
+        headers: {
+            "X-CSRFToken": document.querySelector('[name=csrfmiddlewaretoken]').value
+        },
+        body: formData
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.status === "success") {
+
+            document.getElementById("bookingPopup").style.display = "none";
+            document.getElementById("successPopup").style.display = "flex";
+
+        } else {
+            alert("Email failed");
+        }
+    })
+    .catch(err => {
+        console.log(err);
+        alert("Server error");
+    });
+}
+function closeSuccess(){
+
+document.getElementById("successPopup").style.display="none";
+
+}
+</script>
+
+</body>
+</html>

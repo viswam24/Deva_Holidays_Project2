@@ -1,0 +1,107 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact - Deva Holidays</title>
+  <link rel="stylesheet" href="{% static 'css/contact.css' %}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="content">
+    <h1>Contact <span>Deva Holidays</span></h1>
+    <p>Plan your perfect trip with our experts</p>
+    <div class="breadcrumb"><a href="{% url 'home' %}">Home ></a> Contact</div>
+  </div>
+</section>
+
+<!-- QUICK CONTACT -->
+<div class="quick-bar">
+  <span>📞 +91 7418982412</span>
+  <span>✉ info@devaholidays.in</span>
+  <span>⏰ 24/7 Support</span>
+</div>
+
+<!-- MAIN -->
+<section class="contact-container">
+
+  <!-- LEFT -->
+  <div class="left">
+    <h2>Get in Touch</h2>
+    <p>Tamil Nadu, India</p>
+
+    <div class="info">
+      <p>📞 +91 7418982412</p>
+      <p>✉ info@devaholidays.in</p>
+      <p>⏰ Mon–Sat | 9AM–7PM</p>
+      <p>🟢 We are Open</p>
+    </div>
+
+    <!-- MAP -->
+    <div class="map">
+      <iframe src="https://maps.google.com/maps?q=tamil%20nadu&output=embed"></iframe>
+    </div>
+  </div>
+
+  <!-- RIGHT (FORM) -->
+  <div class="right">
+    <h2>Send Us a Message</h2>
+
+    <form method="POST">
+      {% csrf_token %}
+
+      <div class="grid">
+        <input type="text" name="first_name" placeholder="First Name">
+        <input type="text" name="last_name" placeholder="Last Name">
+
+        <input type="email" name="email" placeholder="Email">
+        <input type="text" name="phone" placeholder="Phone">
+
+        <select name="destination">
+          <option>Select Destination</option>
+          <option>Kerala</option>
+          <option>Ooty</option>
+        </select>
+
+        <select name="travellers">
+          <option>No of Travellers</option>
+          <option>1</option>
+          <option>2</option>
+        </select>
+
+        <textarea name="message" placeholder="Your Message"></textarea>
+      </div>
+
+      <button class="submit-btn">Send Enquiry</button>
+
+      <a href="https://wa.me/917418982412" class="whatsapp">WhatsApp Us</a>
+
+      <p class="trust">Your information is safe.</p>
+
+    </form>
+  </div>
+
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <h2>Ready to Plan Your Dream Trip?</h2>
+  <p>Talk to our experts instantly</p>
+
+  <div class="cta-btns">
+    <a href="#" class="call">Call Now</a>
+    <a href="#" class="wa">WhatsApp</a>
+  </div>
+</section>
+
+<!-- FLOATING -->
+<a href="https://wa.me/7418982412" target="_blank" class="float-wa">
+          <i class="fab fa-whatsapp"></i>
+
+</body>
+</html>
